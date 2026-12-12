@@ -8,3 +8,5 @@ jobs:
     uses: ./.github/workflows/code-quality.yml
   gitleaks-scan:
     uses: ./.github/workflows/secret-scanning.yml  
+  dependency-scan:
+    uses: ./.github/workflows/dependency-scan.yml  
