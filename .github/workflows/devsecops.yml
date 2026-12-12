@@ -10,3 +10,6 @@ jobs:
     uses: ./.github/workflows/secret-scanning.yml  
   dependency-scan:
     uses: ./.github/workflows/dependency-scan.yml  
+  docker-scan:
+    uses: ./.github/workflows/docker-scan.yml  
+    
