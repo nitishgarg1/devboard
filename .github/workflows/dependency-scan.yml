@@ -1,0 +1,21 @@
+name: dependency-scan
+on: 
+ workflow_call:
+
+jobs:
+  dependency-scan-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: clone-step
+        uses: actions/checkout@v4
+      - name: go-step
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: 'go.mod'
+      - name: install goscanner
+        run: go install golang.org/x/vuln/cmd/govulncheck@latest
+      - name: run-scanner
+        run: govulncheck ./...
+        working-directory: backend
+          
+   
